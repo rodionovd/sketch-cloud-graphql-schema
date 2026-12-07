@@ -7318,6 +7318,11 @@ type RootMutationType {
     """Workspace Profile details"""
     input: UpdateWorkspaceProfileParams!
   ): UpdateWorkspaceProfileResponse!
+  """Apply explicit publication changes without changing existing link settings"""
+  updateWorkspaceProfilePublications(
+    """Documents to add and remove"""
+    input: UpdateWorkspaceProfilePublicationsParams!
+  ): UpdateWorkspaceProfilePublicationsResponse!
   """Mutation for updating a workspace profile short URL"""
   updateWorkspaceProfileShortUrl(
     """Workspace Profile URL details"""
@@ -9729,6 +9734,12 @@ type UpdateWorkspaceMemberResponse {
   pendingScaToken: String
 }
 
+"""API response for updateWorkspaceProfilePublications"""
+type UpdateWorkspaceProfilePublicationsResponse {
+  """Shares targeted by this publication change"""
+  shares: [Share!]!
+}
+
 """API response for updateWorkspaceProfile"""
 type UpdateWorkspaceProfileResponse {
   """The workspace profile which has been updated"""
@@ -11648,12 +11659,20 @@ input UpdateWorkspaceProfileParams {
   identifier: UUID!
   """Is this profile available to the public?"""
   isPublic: Boolean
-  """Shares to publish alongside creating the profile"""
-  shares: [UUID]
   """Profile's unique short URL name"""
   shortUrlName: String
   """Website URL"""
   websiteUrl: String
+}
+
+"""Explicit additions and removals for an existing workspace profile"""
+input UpdateWorkspaceProfilePublicationsParams {
+  """Share identifiers to publish"""
+  add: [UUID!]!
+  """Workspace profile identifier"""
+  identifier: UUID!
+  """Share identifiers to remove"""
+  remove: [UUID!]!
 }
 
 """Parameters for updating a Workspace Profile Short URL"""
