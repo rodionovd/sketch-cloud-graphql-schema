@@ -1171,6 +1171,8 @@ An enum representing the different filters that can be used when querying
 Shares.
 """
 enum WorkspaceShareFilterType {
+  """Filter for Shares outside drafts and private projects, including their nested projects."""
+  ELIGIBLE_FOR_PUBLICATION
   """Filter for Shares that do not belong to a users drafts"""
   EXCLUDE_PERSONAL_DRAFTS
   """Filter for Shares that have associated previews."""
