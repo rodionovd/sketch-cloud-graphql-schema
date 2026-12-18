@@ -8548,6 +8548,11 @@ type Share implements StorageItem {
   userCanAdminister: Boolean! @deprecated(reason: "Please migrate to userCanUpdateSettings")
   """Whether or not the current user can contribute new versions of this `Share`"""
   userCanContribute: Boolean!
+  """
+  Whether or not the current user can create Previews of this `Share`. It's `false` when
+  the share's workspace can't use Previews.
+  """
+  userCanCreatePreviews: Boolean!
   """Determines whether the user has edit permission"""
   userCanEdit: Boolean!
   """Determines whether the user has permissions to inspect"""
@@ -10458,6 +10463,8 @@ type WorkspaceFeatures {
   passwordProtectedPreviewsEnabled: Boolean!
   """Is the Permission Group feature available for this workspace?"""
   permissionGroupsEnabled: Boolean!
+  """Can this workspace create and share Previews?"""
+  previewsEnabled: Boolean!
   """Are public links restricted in this workspace?"""
   restrictedPublicLinks: Boolean!
   """Is SCIM provisioning available for this workspace?"""
